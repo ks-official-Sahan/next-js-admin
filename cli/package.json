@@ -1,7 +1,7 @@
 {
   "name": "@sahan-sac/create-admin",
   "description": "Scaffold a new project from the admin-template (auth, RBAC, CMS, blog, media, leads, chatbot on Next.js). Run with `npm create @sahan-sac/admin@latest`.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "license": "Apache-2.0",
   "author": "Sahan Sachintha <ks.official.sahan@gmail.com> (https://sahansachintha.vercel.app)",

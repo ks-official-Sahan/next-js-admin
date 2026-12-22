@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "license": "Apache-2.0",
+  "author": "Sahan Sachintha <ks.official.sahan@gmail.com> (https://sahansachintha.vercel.app)",
   "bin": {
     "create-admin": "./index.mjs"
   },

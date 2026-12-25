@@ -22,17 +22,17 @@ test("readKvSetting serves fresh, then stale-while-revalidate, then waits once t
   await kv.set(kvSettingKey("maintenance"), off);
 
   // Fresh memo: no KV read, old value.
-  assert.deepEqual(await readKvSetting("maintenance", t0 + 1_000), on);
+  assert.deepEqual(await readKvSetting("maintenance", t0 + 29_000), on);
 
   // Aged: the old value comes back at once and a refresh starts...
-  assert.deepEqual(await readKvSetting("maintenance", t0 + 6_000), on);
+  assert.deepEqual(await readKvSetting("maintenance", t0 + 31_000), on);
   await flush();
   // ...which the next read sees.
-  assert.deepEqual(await readKvSetting("maintenance", t0 + 6_001), off);
+  assert.deepEqual(await readKvSetting("maintenance", t0 + 31_001), off);
 
   // Past the staleness bound: the read waits for KV instead of serving an old value.
   await kv.set(kvSettingKey("maintenance"), on);
-  assert.deepEqual(await readKvSetting("maintenance", t0 + 6_000 + 61_000), on);
+  assert.deepEqual(await readKvSetting("maintenance", t0 + 31_000 + 61_000), on);
 });
 
 test("writeKvSetting on this instance is visible to the very next read", async () => {

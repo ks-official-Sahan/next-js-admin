@@ -18,7 +18,7 @@ import { validateSetting, type SettingKey, type SettingValueOf } from "./schema"
 export const KV_MIRRORED_SETTINGS = ["maintenance", "security.ipAllowlist"] as const satisfies readonly SettingKey[];
 export type KvMirroredSetting = (typeof KV_MIRRORED_SETTINGS)[number];
 
-const FRESH_MS = 5_000;
+const FRESH_MS = 30_000;
 const MAX_STALE_MS = 60_000;
 
 type Entry = {

@@ -18,7 +18,9 @@ import { validateSetting, type SettingKey, type SettingValueOf } from "./schema"
 export const KV_MIRRORED_SETTINGS = ["maintenance", "security.ipAllowlist"] as const satisfies readonly SettingKey[];
 export type KvMirroredSetting = (typeof KV_MIRRORED_SETTINGS)[number];
 
-const FRESH_MS = 30_000;
+// Maintenance is read on every request, so its memo lives longest; the
+// allowlist is a security control, so it stays short.
+const FRESH_MS: Record<KvMirroredSetting, number> = { maintenance: 30_000, "security.ipAllowlist": 5_000 };
 const MAX_STALE_MS = 60_000;
 
 type Entry = {
@@ -84,7 +86,7 @@ function refresh(key: KvMirroredSetting, now: number, previous?: Entry): Promise
 export function readKvSetting<K extends KvMirroredSetting>(key: K, now = Date.now()): Promise<SettingValueOf<K> | null> {
   const hit = memo.get(key);
   // Aged (or never read): start one KV read; later callers share it.
-  const entry = !hit || now - hit.at >= FRESH_MS ? (refresh(key, now, hit), memo.get(key)!) : hit;
+  const entry = !hit || now - hit.at >= FRESH_MS[key] ? (refresh(key, now, hit), memo.get(key)!) : hit;
 
   const settled = entry.settled;
   // The newest read already finished, or an older value is still young enough to serve meanwhile.
